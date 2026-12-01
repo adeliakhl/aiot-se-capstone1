@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papan Tugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="people" aria-label="Anggota tim">
+      <h1>Papan Tugas</h1>
+      <p class="tagline">Bagi tugas, pantau yang selesai.</p>
+
+      <ul id="user-list" class="user-list"></ul>
+
+      <form id="user-form" class="inline-form">
+        <label for="user-name" class="sr-only">Nama anggota baru</label>
+        <input id="user-name" type="text" maxlength="60" placeholder="Nama anggota baru" required>
+        <button type="submit" class="btn btn-solid">Tambah</button>
+      </form>
+    </aside>
+
+    <main class="board">
+      <form id="task-form" class="task-form">
+        <h2>Tugas baru</h2>
+        <div class="row">
+          <div class="field grow">
+            <label for="task-title">Judul</label>
+            <input id="task-title" type="text" maxlength="120" required placeholder="Contoh: Siapkan demo capstone">
+          </div>
+          <div class="field">
+            <label for="task-user">Pemilik</label>
+            <select id="task-user" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="task-desc">Catatan (opsional)</label>
+          <textarea id="task-desc" rows="2" placeholder="Detail yang perlu diingat"></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid" id="task-submit">Simpan tugas</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Filter status">
+          <button class="tab is-active" data-status="all" role="tab" aria-selected="true">Semua</button>
+          <button class="tab" data-status="false" role="tab" aria-selected="false">Aktif</button>
+          <button class="tab" data-status="true" role="tab" aria-selected="false">Selesai</button>
+        </div>
+        <label for="search" class="sr-only">Cari tugas</label>
+        <input id="search" type="search" placeholder="Cari judul tugas">
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog">
+    <form id="edit-form" class="edit-form">
+      <h2>Ubah tugas</h2>
+      <div class="field">
+        <label for="edit-title">Judul</label>
+        <input id="edit-title" type="text" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="edit-user">Pemilik</label>
+        <select id="edit-user" required></select>
+      </div>
+      <div class="field">
+        <label for="edit-desc">Catatan</label>
+        <textarea id="edit-desc" rows="3"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="edit-cancel">Batal</button>
+        <button type="submit" class="btn btn-solid">Simpan perubahan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

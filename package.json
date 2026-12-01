@@ -1,0 +1,22 @@
+{
+  "name": "papan-tugas",
+  "version": "1.0.0",
+  "description": "Capstone KSM AIoT - Papan Tugas (CRUD Express + Prisma + PostgreSQL + Vanilla JS)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.0.0"
+  }
+}
